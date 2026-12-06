@@ -14,7 +14,7 @@ except ImportError:                     # Qt5 (QGIS 3.x): QAction lives in QtWid
 from qgis.core import (Qgis, QgsProject, QgsVectorLayer, QgsGeometry, QgsPointXY, QgsFeatureRequest,
                        QgsExpression, QgsExpressionContext, QgsExpressionContextUtils,
                        QgsVectorLayerUtils, QgsWkbTypes, QgsCoordinateTransform, QgsSettings,
-                       QgsPointLocator)
+                       QgsPointLocator, QgsMessageLog)
 from qgis.gui import QgsMapTool, QgsRubberBand, QgsSnapIndicator
 
 try:
@@ -525,8 +525,8 @@ class Potter:
 
         # (action, tool, object name, text, icon file)
         self.act_tool = QAction(self._icon("icon.png"), "Potter - Default (line / polygon)", win)
-        self.act_rect = QAction(self._icon("icon_rect.png"), "Potter - Rectangle", win)
-        self.act_circle = QAction(self._icon("icon_circle.png"), "Potter - Circle", win)
+        self.act_rect = QAction(self._icon("icon_rect.png"), "Potter - Rectangle (polygon cutter)", win)
+        self.act_circle = QAction(self._icon("icon_circle.png"), "Potter - Circle (polygon cutter)", win)
         # object names are required to appear in Keyboard Shortcuts
         self.act_tool.setObjectName("potterPolygonCutterTool")
         self.act_rect.setObjectName("potterPolygonCutterRect")
@@ -538,7 +538,7 @@ class Potter:
             tool.setAction(act)
             act.triggered.connect(lambda checked=False, t=tool, a=act: self.activate_tool(t, a))
 
-        self.act_set = QAction("Potter - Settings", win)
+        self.act_set = QAction("Potter - Settings (polygon cutter)", win)
         self.act_set.setObjectName("potterPolygonCutterSettings")
         self.act_set.triggered.connect(self.settings)
 
@@ -570,9 +570,12 @@ class Potter:
         self._add_to_vector_menu()
         # Register in Settings > Keyboard Shortcuts (no default key, to avoid clashes;
         # the user assigns one there). Shortcuts are stored by QGIS per action name.
-        for act, _ in self._modes:
-            self.iface.registerMainWindowAction(act, "")
-        self.iface.registerMainWindowAction(self.act_set, "")
+        for act in [a for a, _ in self._modes] + [self.act_set]:
+            try:
+                self.iface.registerMainWindowAction(act, "")
+            except Exception as e:   # one failing action must not hide the others
+                QgsMessageLog.logMessage("Potter: cannot register shortcut for %s: %s"
+                                         % (act.objectName(), e), "Potter")
 
     def _add_to_vector_menu(self):
         """Put the Potter submenu in the Vector menu, in alphabetical order like QGIS

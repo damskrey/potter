@@ -13,7 +13,6 @@ about=Potter cuts polygons directly on the map canvas with a line, a free polygo
     Default tool - polygon mode: after point 2, a plain click (no Ctrl) on point 3 or later switches to polygon mode; right-click finishes. The parent gets a hole and the new polygon fills it exactly (minus other objects in the layer).
     The Ctrl behaviour can be swapped in Settings. All Potter tools and the settings action are registered in Settings > Keyboard Shortcuts, so you can assign your own key.
     Before writing, every result is checked (valid, single-part, no overlap, nothing outside the parent, no lost area); if any check fails nothing is changed. New vertices are also added to neighbouring polygons so shared edges stay topologically consistent.
-changelog=1.0.0: First public release. Tool drop-down with Default (line / polygon), Rectangle and Circle. Compatible with QGIS 3.44 and QGIS 4.x (Qt5 and Qt6).
 tracker=https://github.com/damskrey/potter/issues
 repository=https://github.com/damskrey/potter/
 homepage=https://github.com/damskrey/potter/
@@ -22,3 +21,8 @@ category=Vector
 icon=icon.png
 experimental=False
 deprecated=False
+changelog=1.0.0
+    - First public release. Tool drop-down with Default (line / polygon), Rectangle and Circle. Compatible with QGIS 3.44 and QGIS 4.x (Qt5 and Qt6).
+    - Keyboard Shortcuts list now shows every Potter action when searching "polygon" (names include "polygon cutter"); shortcut registration made fault-tolerant.
+
+    
