@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="polygon_cutter/icon.png" alt="Potter icon" width="128">
+  <img src="potter_polygon_cutter/icon.png" alt="Potter icon" width="128">
 </p>
 
 <h1 align="center">Potter – Polygon Cutter</h1>
@@ -36,23 +36,23 @@
 ### From the QGIS Plugin Manager
 
 1. *Plugins ▸ Manage and Install Plugins…*
-2. Search for **Polygon Cutter** (or **Potter**) and click *Install Plugin*.
+2. Search for **Potter** and click *Install Plugin*.
 
 ### From a ZIP file
 
-1. Download the latest `polygon_cutter_*.zip` from the [Releases](../../releases) page.
+1. Download the latest `potter_polygon_cutter_*.zip` from the [Releases](../../releases) page.
 2. *Plugins ▸ Manage and Install Plugins… ▸ Install from ZIP* and select the file.
 
 ### Manually from source
 
-1. Copy the `polygon_cutter` folder into your QGIS profile's `python/plugins` folder
+1. Copy the `potter_polygon_cutter` folder into your QGIS profile's `python/plugins` folder
    (open it via *Settings ▸ User Profiles ▸ Open Active Profile Folder*).
-2. Restart QGIS and enable **Polygon Cutter** in the Plugin Manager.
+2. Restart QGIS and enable **Potter - Polygon Cutter** in the Plugin Manager.
 
 ## Usage
 
 Select a polygon layer in the **Layers** panel, then pick a tool from the drop-down next to the Potter button
-(or from *Vector ▸ Polygon Cutter*). The button remembers the tool you used last.
+(or from *Vector ▸ Potter - Polygon Cutter*). The button remembers the tool you used last.
 
 | Tool | How to use |
 |---|---|
@@ -84,7 +84,7 @@ The circle is drawn as a 128-vertex polygon.
 
 ## Settings
 
-Open *Vector ▸ Polygon Cutter ▸ Polygon Cutter - Settings*.
+Open *Vector ▸ Potter - Polygon Cutter ▸ Potter - Settings*.
 
 | Option | Description |
 |---|---|
@@ -98,7 +98,7 @@ The first three options apply to polygon, rectangle and circle cuts.
 
 ## Keyboard shortcuts
 
-No default keys are assigned, to avoid clashes. Go to *Settings ▸ Keyboard Shortcuts*, search for **Polygon Cutter**
+No default keys are assigned, to avoid clashes. Go to *Settings ▸ Keyboard Shortcuts*, search for **Potter**
 and assign your own keys to the tools you use.
 
 ## How results are validated
@@ -122,7 +122,7 @@ If any check fails, you get a message and **nothing is changed**.
 
 ```
 potter/
-├── polygon_cutter/      # the plugin (this folder is what gets zipped)
+├── potter_polygon_cutter/   # the plugin (this folder is what gets zipped)
 │   ├── __init__.py
 │   ├── plugin.py
 │   ├── metadata.txt
@@ -134,10 +134,10 @@ potter/
 └── LICENSE
 ```
 
-Build an installable ZIP (the ZIP must contain the `polygon_cutter` folder at its top level):
+Build an installable ZIP (the ZIP must contain the `potter_polygon_cutter` folder at its top level):
 
 ```bash
-zip -r polygon_cutter.zip polygon_cutter -x "*__pycache__*"
+zip -r potter_polygon_cutter.zip potter_polygon_cutter -x "*__pycache__*"
 ```
 
 ## Issues and feedback
