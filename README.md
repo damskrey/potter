@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="potter_polygon_cutter/icon.png" alt="Potter icon" width="128">
+  <img src="icon.png" alt="Potter icon" width="128">
 </p>
 
 <h1 align="center">Potter – Polygon Cutter</h1>
