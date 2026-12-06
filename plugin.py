@@ -23,17 +23,10 @@ def log_exc(where, ex):
     QgsMessageLog.logMessage("%s: %s" % (where, ex), "Potter")
 
 
-try:
-    POLY = Qgis.GeometryType.Polygon
-    LINE = Qgis.GeometryType.Line
-except Exception:
-    POLY = QgsWkbTypes.PolygonGeometry
-    LINE = QgsWkbTypes.LineGeometry
-
-try:
-    LV = {0: Qgis.MessageLevel.Info, 1: Qgis.MessageLevel.Warning, 2: Qgis.MessageLevel.Critical}
-except Exception:
-    LV = {0: Qgis.Info, 1: Qgis.Warning, 2: Qgis.Critical}
+# Qgis.GeometryType / Qgis.MessageLevel exist since QGIS 3.30 (minimum here is 3.44)
+POLY = Qgis.GeometryType.Polygon
+LINE = Qgis.GeometryType.Line
+LV = {0: Qgis.MessageLevel.Info, 1: Qgis.MessageLevel.Warning, 2: Qgis.MessageLevel.Critical}
 
 MIN_AREA = 1e-9  # discard microscopic slivers
 S = "potter_polygon_cutter/"
