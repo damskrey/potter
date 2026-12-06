@@ -17,6 +17,12 @@ from qgis.core import (Qgis, QgsProject, QgsVectorLayer, QgsGeometry, QgsPointXY
                        QgsPointLocator, QgsMessageLog)
 from qgis.gui import QgsMapTool, QgsRubberBand, QgsSnapIndicator
 
+
+def log_exc(where, ex):
+    """Non-fatal problem: write it to the QGIS log (tab "Potter") instead of hiding it."""
+    QgsMessageLog.logMessage("%s: %s" % (where, ex), "Potter")
+
+
 try:
     POLY = Qgis.GeometryType.Polygon
     LINE = Qgis.GeometryType.Line
@@ -243,8 +249,8 @@ class CutTool(QgsMapTool):
         try:
             self.ctrl_line = ctrl_is_line()
             self.plugin.iface.mainWindow().statusBar().showMessage(hint_text(self.ctrl_line), 20000)
-        except Exception:
-            pass
+        except Exception as ex:
+            log_exc("show status bar hint", ex)
 
     def polygon_mode(self):
         """Polygon mode if any point from the 3rd on was clicked as a 'polygon' click."""
@@ -341,8 +347,8 @@ class CutTool(QgsMapTool):
             scene = self.canvas().scene()
             for rb in (self.rb, self.rl):
                 scene.removeItem(rb)
-        except Exception:
-            pass
+        except Exception as ex:
+            log_exc("remove rubber bands", ex)
 
 
 class ShapeTool(QgsMapTool):
@@ -380,8 +386,8 @@ class ShapeTool(QgsMapTool):
             self.plugin.iface.mainWindow().statusBar().showMessage(
                 "Potter (%s): %s | Backspace = remove point | right-click / Esc = cancel"
                 % (self.kind, t), 20000)
-        except Exception:
-            pass
+        except Exception as ex:
+            log_exc("show status bar hint", ex)
 
     def shape_points(self, cur):
         """Vertex list (canvas CRS, ring not closed) for the shape under the cursor, or []."""
@@ -490,8 +496,8 @@ class ShapeTool(QgsMapTool):
             scene = self.canvas().scene()
             for rb in (self.rb, self.rl):
                 scene.removeItem(rb)
-        except Exception:
-            pass
+        except Exception as ex:
+            log_exc("remove rubber bands", ex)
 
 
 # ----------------------------------------------------------------------
@@ -559,8 +565,8 @@ class Potter:
             bar = self.iface.pluginToolBar()
             self.btn.setIconSize(bar.iconSize())
             bar.iconSizeChanged.connect(self.btn.setIconSize)
-        except Exception:
-            pass
+        except Exception as ex:
+            log_exc("toolbar icon size", ex)
         self.btn_action = self.iface.addToolBarWidget(self.btn)
 
         self.plugin_menu = QMenu("Potter - Polygon Cutter", win)
@@ -593,8 +599,8 @@ class Potter:
             if before is not None:
                 vm.insertMenu(before, self.plugin_menu)
                 return
-        except Exception:
-            pass
+        except Exception as ex:
+            log_exc("order Vector menu entry", ex)
         vm.addMenu(self.plugin_menu)
 
     def unload(self):
@@ -917,5 +923,5 @@ class Potter:
         if keep and open_form and len(new_ids) == 1:
             try:
                 self.iface.openFeatureForm(layer, layer.getFeature(new_ids[0]), True)
-            except Exception:
-                pass
+            except Exception as ex:
+                log_exc("open feature form", ex)
